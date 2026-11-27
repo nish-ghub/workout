@@ -39,29 +39,30 @@ html,body{
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 body{
-  padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);
-  max-width:560px;
+  padding:env(safe-area-inset-top) 3px env(safe-area-inset-bottom);
+  width:100%;
+  max-width:640px;
   margin:0 auto;
 }
 button{font:inherit;color:inherit}
 
-/* 3x3 Cover Screen Grid */
+/* 3x3 Cover Screen Grid — Edge-to-Edge */
 #home{
   height:100dvh;
   max-height:100svh;
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   grid-template-rows:repeat(3,minmax(0,1fr));
-  gap:6px;
-  padding:6px 0;
+  gap:4px;
+  padding:3px 0;
 }
 .tile{
   min-width:0;
   min-height:0;
   background:var(--panel);
   border:1px solid var(--line);
-  border-radius:14px;
-  padding:9px;
+  border-radius:12px;
+  padding:8px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -72,17 +73,41 @@ button{font:inherit;color:inherit}
 .day-tile{appearance:none;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
 .day-tile.done{background:var(--greenbg);border-color:#367b52}
 .day-tile:active,.reset-tile:active{transform:scale(.975)}
+.day-head{min-width:0}
 .day-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
-.day-name{font-size:clamp(18px,5.4vw,22px);font-weight:800;letter-spacing:-.4px;line-height:1.05}
-.day-type{font-size:clamp(12px,3.5vw,14px);font-weight:500;color:var(--muted);line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.day-name{
+  font-size:clamp(21px,6.8vw,28px);
+  font-weight:850;
+  letter-spacing:-.5px;
+  line-height:1;
+  white-space:nowrap;
+}
+.day-type{
+  display:block;
+  font-size:clamp(13.5px,4.2vw,17px);
+  font-weight:650;
+  color:var(--muted);
+  line-height:1.15;
+  margin-top:5px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
 .day-tile.done .day-type{color:#b6e6c8}
-.dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#3c4941}
+.dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#3c4941}
 .done .dot{background:var(--green);box-shadow:0 0 8px #70d69a99}
-.tile-foot{display:flex;align-items:center;gap:6px}
+.tile-foot{display:flex;align-items:center;gap:6px;min-width:0}
 .mini-track,.track{height:6px;border-radius:20px;background:#232e27;overflow:hidden;flex:1;min-width:0}
 .mini-fill,.fill{height:100%;width:0;background:var(--mint);border-radius:20px;transition:width .22s cubic-bezier(.22,1,.36,1)}
 .done .mini-fill{background:var(--green)}
-.tile-count{font-size:clamp(11.5px,3.3vw,13px);font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tile-count{
+  font-size:clamp(13px,3.8vw,15.5px);
+  font-weight:800;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
 .done .tile-count{color:#b6e6c8}
 
 /* Combined 7/8th Tile: Weekly Progress */
@@ -91,10 +116,10 @@ button{font:inherit;color:inherit}
   background:linear-gradient(145deg,#131a16 0%,#0e1310 100%);
   border-color:#2b3b31;
   display:grid;
-  grid-template-columns:minmax(0,.92fr) minmax(0,1.28fr);
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);
   align-items:stretch;
-  gap:9px;
-  padding:9px 11px;
+  gap:8px;
+  padding:8px 10px;
 }
 .progress-primary{
   display:flex;
@@ -103,19 +128,20 @@ button{font:inherit;color:inherit}
   gap:5px;
   min-width:0;
   border-right:1px solid #1e2922;
-  padding-right:8px;
+  padding-right:7px;
 }
 .progress-number{
-  font-size:clamp(30px,9.2vw,42px);
-  font-weight:850;
-  letter-spacing:-1.5px;
-  line-height:1;
+  font-size:clamp(34px,10.5vw,48px);
+  font-weight:900;
+  letter-spacing:-1.8px;
+  line-height:.95;
   color:var(--text);
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
 .progress-sets{
-  font-size:clamp(11.5px,3.3vw,13px);
-  font-weight:600;
+  font-size:clamp(13px,3.8vw,15.5px);
+  font-weight:700;
   color:var(--muted);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
@@ -125,32 +151,36 @@ button{font:inherit;color:inherit}
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:8px;
+  gap:9px;
   min-width:0;
 }
 .metric-row{
   display:flex;
   flex-direction:column;
   gap:4px;
+  min-width:0;
 }
 .metric-header{
   display:flex;
   justify-content:space-between;
   align-items:baseline;
   gap:4px;
+  min-width:0;
 }
 .metric-name{
-  font-size:clamp(11px,3vw,12px);
-  font-weight:700;
+  font-size:clamp(12px,3.4vw,14px);
+  font-weight:750;
   color:var(--muted);
   text-transform:uppercase;
-  letter-spacing:.3px;
+  letter-spacing:.2px;
+  white-space:nowrap;
 }
 .metric-val{
-  font-size:clamp(12px,3.4vw,13.5px);
-  font-weight:800;
+  font-size:clamp(13.5px,3.9vw,16px);
+  font-weight:850;
   color:var(--text);
   font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
 .metric-track{
   height:6px;
@@ -169,7 +199,7 @@ button{font:inherit;color:inherit}
   background:var(--green);
 }
 
-/* 9th Tile: Refined Reset Button */
+/* 9th Tile: Reset Button */
 .reset-tile{
   appearance:none;
   cursor:pointer;
@@ -177,7 +207,7 @@ button{font:inherit;color:inherit}
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  gap:5px;
+  gap:6px;
   text-align:center;
   background:var(--danger-bg);
   border:1px solid var(--danger-line);
@@ -189,59 +219,85 @@ button{font:inherit;color:inherit}
   border-color:#682c33;
 }
 .reset-icon{
-  width:28px;
-  height:28px;
+  width:30px;
+  height:30px;
   border-radius:8px;
   background:#291518;
   border:1px solid #4d2228;
   display:grid;
   place-items:center;
   color:var(--danger-text);
+  flex:0 0 auto;
 }
 .reset-label{
-  font-size:clamp(12px,3.5vw,13.5px);
-  font-weight:800;
+  font-size:clamp(14px,4.2vw,17px);
+  font-weight:850;
   letter-spacing:.2px;
-  line-height:1.15;
+  line-height:1.1;
   text-transform:uppercase;
+  white-space:nowrap;
 }
 
-/* Day Detail View */
-#dayPage{display:none;min-height:100dvh;padding:8px 0 26px}
-.nav{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+/* Day Detail View — Edge-to-Edge & Large Typography */
+#dayPage{display:none;min-height:100dvh;padding:6px 1px 28px}
+.nav{display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .back{
-  width:46px;
-  height:46px;
+  width:48px;
+  height:48px;
   border:1px solid var(--line);
   border-radius:13px;
   background:var(--panel);
-  font-size:26px;
-  font-weight:700;
+  font-size:28px;
+  font-weight:800;
   cursor:pointer;
-  flex:0 0 46px;
+  flex:0 0 48px;
   display:grid;
   place-items:center;
 }
 .back:active{transform:scale(.95)}
-.day-heading{font-size:22px;font-weight:800;letter-spacing:-.4px;min-width:0;overflow-wrap:anywhere}
-.day-summary{margin-left:auto;color:var(--mint);font-size:15px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.day-progress{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:15px;margin-bottom:12px}
-.day-progress-line{display:flex;justify-content:space-between;gap:8px;margin-bottom:9px;font-size:13px;font-weight:700;color:var(--muted)}
-.exercise-list{display:flex;flex-direction:column;gap:10px}
-.exercise{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
-.exercise-main{display:flex;align-items:center;gap:10px;min-width:0}
+.day-heading{
+  font-size:clamp(21px,6.2vw,26px);
+  font-weight:850;
+  letter-spacing:-.4px;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.day-summary{margin-left:auto;color:var(--mint);font-size:18px;font-weight:850;white-space:nowrap;font-variant-numeric:tabular-nums}
+.day-progress{background:var(--panel);border:1px solid var(--line);padding:12px 14px;border-radius:14px;margin-bottom:10px}
+.day-progress-line{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px;font-weight:750;color:var(--muted);white-space:nowrap}
+.exercise-list{display:flex;flex-direction:column;gap:8px}
+.exercise{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 12px;min-width:0}
+.exercise-main{display:flex;align-items:center;gap:8px;min-width:0}
 .exercise-info{flex:1;min-width:0}
-.exercise-name{font-size:16px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
-.exercise-target{font-size:13px;font-weight:500;color:var(--muted);margin-top:4px;line-height:1.25}
-.counter{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.exercise-name{
+  font-size:clamp(16.5px,4.8vw,19px);
+  font-weight:750;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.exercise-target{
+  font-size:clamp(13.5px,3.9vw,15.5px);
+  font-weight:600;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.counter{display:flex;align-items:center;gap:7px;flex:0 0 auto}
 .counter button{
-  width:44px;
-  height:44px;
+  width:46px;
+  height:46px;
   border-radius:12px;
   border:1px solid #324439;
   background:#1b2620;
-  font-size:24px;
-  font-weight:700;
+  font-size:26px;
+  font-weight:750;
   line-height:1;
   display:grid;
   place-items:center;
@@ -251,56 +307,57 @@ button{font:inherit;color:inherit}
 }
 .counter button:active:not(:disabled){transform:scale(.93);background:#25352c}
 .counter button:disabled{opacity:.28}
-.counter-value{font-size:15px;font-weight:800;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
-.exercise-bottom{display:flex;align-items:center;gap:10px;margin-top:11px}
+.counter-value{font-size:16.5px;font-weight:850;min-width:36px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.exercise-bottom{display:flex;align-items:center;gap:10px;margin-top:10px}
 .exercise-bottom .track{height:6px}
-.exercise-status{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.exercise-status{font-size:13px;font-weight:750;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .exercise.complete{border-color:#2e7049;background:#101c15}
 .exercise.complete .fill{background:var(--green)}
 .exercise.complete .exercise-status{color:#9eddb5}
 
-.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2920;border:1px solid #3d7653;color:#dff8e8;padding:10px 15px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;z-index:20}
+.toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2920;border:1px solid #3d7653;color:#dff8e8;padding:10px 15px;border-radius:12px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;z-index:20}
 .toast.show{opacity:1}
 
-/* Z Flip Cover Screen Compact Sizing (e.g. 720x748 / 360x374 CSS px) */
+/* Z Flip Cover Screen Compact Height Tuning (e.g. 720x748 / 360x374 CSS px) */
 @media(max-height:450px){
-  body{padding-left:6px;padding-right:6px}
-  #home{gap:5px;padding:5px 0}
-  .tile{padding:7px 8px;border-radius:12px}
-  .day-name{font-size:16.5px}
-  .day-type{font-size:11.5px;margin-top:2px;line-height:1.15}
-  .tile-count{font-size:11px}
+  body{padding-left:2px;padding-right:2px}
+  #home{gap:3px;padding:3px 0}
+  .tile{padding:6px 7px;border-radius:11px}
+  .day-name{font-size:20px}
+  .day-type{font-size:13px;margin-top:3px}
+  .tile-foot{gap:5px}
+  .tile-count{font-size:12.5px}
   .mini-track{height:5px}
-  .progress-tile{padding:7px 9px;gap:8px}
-  .progress-primary{padding-right:6px;gap:3px}
-  .progress-number{font-size:28px}
-  .progress-sets{font-size:10.5px}
-  .progress-metrics{gap:6px}
+  .progress-tile{padding:6px 8px;gap:7px}
+  .progress-primary{padding-right:6px;gap:4px}
+  .progress-number{font-size:33px}
+  .progress-sets{font-size:12px}
+  .progress-metrics{gap:7px}
   .metric-row{gap:3px}
-  .metric-name{font-size:10px}
-  .metric-val{font-size:11px}
+  .metric-name{font-size:11.5px}
+  .metric-val{font-size:13px}
   .metric-track{height:5px}
   .reset-tile{gap:4px}
-  .reset-icon{width:24px;height:24px;border-radius:7px}
-  .reset-icon svg{width:14px;height:14px}
-  .reset-label{font-size:11px}
+  .reset-icon{width:26px;height:26px;border-radius:7px}
+  .reset-icon svg{width:15px;height:15px}
+  .reset-label{font-size:13px}
 }
 </style>
 </head>
 <body>
 <main id="home" aria-label="Weekly workout">
-  <button class="tile day-tile" data-day="0" type="button"><span><span class="day-top"><span class="day-name">MON</span><i class="dot"></i></span><span class="day-type">Push A · Bench</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
-  <button class="tile day-tile" data-day="1" type="button"><span><span class="day-top"><span class="day-name">TUE</span><i class="dot"></i></span><span class="day-type">Pull A · Rows</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
-  <button class="tile day-tile" data-day="2" type="button"><span><span class="day-top"><span class="day-name">WED</span><i class="dot"></i></span><span class="day-type">Legs A · Heavy</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
-  <button class="tile day-tile" data-day="3" type="button"><span><span class="day-top"><span class="day-name">THU</span><i class="dot"></i></span><span class="day-type">Push B · OHP</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
-  <button class="tile day-tile" data-day="4" type="button"><span><span class="day-top"><span class="day-name">FRI</span><i class="dot"></i></span><span class="day-type">Pull B · Deadlift</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
-  <button class="tile day-tile" data-day="5" type="button"><span><span class="day-top"><span class="day-name">SAT</span><i class="dot"></i></span><span class="day-type">Legs B · Light</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
+  <button class="tile day-tile" data-day="0" type="button"><span class="day-head"><span class="day-top"><span class="day-name">MON</span><i class="dot"></i></span><span class="day-type">Push A</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
+  <button class="tile day-tile" data-day="1" type="button"><span class="day-head"><span class="day-top"><span class="day-name">TUE</span><i class="dot"></i></span><span class="day-type">Pull A</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
+  <button class="tile day-tile" data-day="2" type="button"><span class="day-head"><span class="day-top"><span class="day-name">WED</span><i class="dot"></i></span><span class="day-type">Legs A</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
+  <button class="tile day-tile" data-day="3" type="button"><span class="day-head"><span class="day-top"><span class="day-name">THU</span><i class="dot"></i></span><span class="day-type">Push B</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
+  <button class="tile day-tile" data-day="4" type="button"><span class="day-head"><span class="day-top"><span class="day-name">FRI</span><i class="dot"></i></span><span class="day-type">Pull B</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
+  <button class="tile day-tile" data-day="5" type="button"><span class="day-head"><span class="day-top"><span class="day-name">SAT</span><i class="dot"></i></span><span class="day-type">Legs B</span></span><span class="tile-foot"><span class="mini-track"><span class="mini-fill"></span></span><span class="tile-count">0/0</span></span></button>
 
   <!-- Combined 7/8th Tile -->
   <section class="tile progress-tile" aria-label="Weekly progress">
     <div class="progress-primary">
       <div class="progress-number" id="weekPercent">0%</div>
-      <div class="progress-sets" id="weekSets">0 / 0 sets</div>
+      <div class="progress-sets" id="weekSets">0/0 sets</div>
     </div>
     <div class="progress-metrics">
       <div class="metric-row">
@@ -312,7 +369,7 @@ button{font:inherit;color:inherit}
       </div>
       <div class="metric-row">
         <div class="metric-header">
-          <span class="metric-name">Days Done</span>
+          <span class="metric-name">Days</span>
           <span class="metric-val" id="weekMeta">0/6</span>
         </div>
         <div class="metric-track"><div class="metric-fill days-fill" id="daysFill"></div></div>
@@ -323,12 +380,12 @@ button{font:inherit;color:inherit}
   <!-- 9th Tile -->
   <button class="tile reset-tile" id="resetBtn" type="button" aria-label="Reset week">
     <span class="reset-icon" aria-hidden="true">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
         <path d="M3 3v5h5"/>
       </svg>
     </span>
-    <span class="reset-label">Reset<br>Week</span>
+    <span class="reset-label">Reset</span>
   </button>
 </main>
 
@@ -342,33 +399,33 @@ button{font:inherit;color:inherit}
 
 <script>
 const DAYS = [
- {name:"Push A",items:[
+ {name:"Push A · Bench",items:[
   ["Bench press","4 × 5 + 1 × 5+"],["Overhead press","3 × 8–12"],["Incline dumbbell press","3 × 8–12"],
-  ["Triceps pushdown","3 × 8–12"],["Lateral raise","3 × 15–20"],["Dips","3 × 8–12"],["Lateral raise (second superset)","3 × 15–20"],
+  ["Triceps pushdown","3 × 8–12"],["Lateral raise","3 × 15–20"],["Dips","3 × 8–12"],["Lateral raise (superset)","3 × 15–20"],
   ["Neck flexion","2 × 15–20"],["Neck extension","2 × 15–20"],["Neck lateral flexion","2 × 15–20"],
   ["Standing calf raise","2 × 10–15"],["Treadmill","1 × 30 min"]
  ]},
  {name:"Pull A · Rows",items:[
-  ["Barbell row","4 × 5 + 1 × 5+"],["Lat pulldown / pull-up","3 × 8–12"],["Seated cable row / chest-supported row","3 × 8–12"],
+  ["Barbell row","4 × 5 + 1 × 5+"],["Lat pulldown / pull-up","3 × 8–12"],["Seated cable row","3 × 8–12"],
   ["Face pull","3 × 15–20"],["Reverse pec deck","3 × 12–20"],["Hammer curl","3 × 8–12"],["Dumbbell curl","3 × 8–12"],
   ["Reverse barbell curl","2 × 10–15"],["Wrist curl","2 × 15–20"],["Reverse wrist curl","2 × 15–20"],["Seated calf raise","2 × 12–20"],["Treadmill","1 × 30 min"]
  ]},
- {name:"Legs A",items:[
+ {name:"Legs A · Heavy",items:[
   ["Squat","2 × 5 + 1 × 5+"],["Romanian deadlift","3 × 8–12"],["Leg press","3 × 8–12"],["Leg curl","3 × 8–12"],
   ["Standing calf raise","2 × 8–12"],["Seated calf raise","2 × 12–20"]
  ]},
- {name:"Push B",items:[
+ {name:"Push B · OHP",items:[
   ["Overhead press","4 × 5 + 1 × 5+"],["Bench press","3 × 8–12"],["Incline dumbbell press","3 × 8–12"],
-  ["Triceps pushdown","3 × 8–12"],["Lateral raise","3 × 15–20"],["Dips","3 × 8–12"],["Lateral raise (second superset)","3 × 15–20"],
+  ["Triceps pushdown","3 × 8–12"],["Lateral raise","3 × 15–20"],["Dips","3 × 8–12"],["Lateral raise (superset)","3 × 15–20"],
   ["Neck flexion","2 × 15–20"],["Neck extension","2 × 15–20"],["Neck lateral flexion","2 × 15–20"],
   ["Standing calf raise","2 × 10–15"],["Treadmill","1 × 30 min"]
  ]},
  {name:"Pull B · Deadlift",items:[
-  ["Deadlift","1 × 5+"],["Lat pulldown / pull-up","3 × 8–12"],["Seated cable row / chest-supported row","3 × 8–12"],
+  ["Deadlift","1 × 5+"],["Lat pulldown / pull-up","3 × 8–12"],["Seated cable row","3 × 8–12"],
   ["Face pull","3 × 15–20"],["Reverse pec deck","3 × 12–20"],["Hammer curl","3 × 8–12"],["Dumbbell curl","3 × 8–12"],
   ["Reverse barbell curl","2 × 10–15"],["Wrist curl","2 × 15–20"],["Reverse wrist curl","2 × 15–20"],["Seated calf raise","2 × 12–20"],["Treadmill","1 × 30 min"]
  ]},
- {name:"Legs B",items:[
+ {name:"Legs B · Light",items:[
   ["Squat","3 × 8–12"],["Leg curl","3 × 8–12"],["Leg press","3 × 8–12"],["Standing calf raise","2 × 8–12"],["Seated calf raise","2 × 12–20"]
  ]}
 ];
@@ -415,7 +472,7 @@ function renderHome(){
  const dayPct=Math.round(all.days/6*100);
 
  document.getElementById("weekPercent").textContent=pct+"%";
- document.getElementById("weekSets").textContent=all.doneSets+" / "+all.totalSets+" sets";
+ document.getElementById("weekSets").textContent=all.doneSets+"/"+all.totalSets+" sets";
 
  document.getElementById("weekCount").textContent=all.done+"/"+all.total;
  document.getElementById("weekFill").style.width=pct+"%";
